@@ -1,0 +1,33 @@
+->Status code 
+...Information codes-100-199
+....client error responses-400-499
+.....server error responses-500-599
+......successfull responses-200-299
+......Redirection responses-300-399
+=========================================================================
+-->SFTP transfer
+ sftp transfer means secure file transfer it can be done by two ways 
+by using password and username and using private key and public key
+->we can generate the public and private keys bu using commands and then we should keep the public key inside the target server and the private key with us 
+whenever needed we can create the connection by using that priavte key and transfer files securely
+============================================================================
+----->IIS server 
+which is already integrated with windows server where actually the server certificates all are stored there and the account also configured there only
+------>service 
+services is in widows where it shows all the services which are running nd intlling in the windows server we can start and stop the server here
+========================================================================================
+---->Deploy in tomcat 
+we can deploy in tomcat like inside webpps we need to paste the war file,idf we  starsts the server then the application runs in that server 
+==============================================================================================
+springBoot application is embed of tomcat itself so jut run the tomcat application is enough.
+Controller->service->repository->dastabase
+here data jpa dependency is used to use hibernte nd data jpa rules here @entity connects the data object and table 
+->@GenerateKey which generates the primary key automatically and one more if we wnat this we should create the table like we should mention generate key will take of this the query is diff
+->@ResponseEntity<data,httpstatus> is used to return the reponse data and status code from the controller
+->@Repository makes the interface as repository and it extends the jpa or crud repositiries it will give inquery methods
+->@pathVariable is used to take the vale from url and assign to the method 
+->@RequestBody is used to change the json to object from frontyend to the backend
+->@service inside service class make it avalible in ioc container which is responsible for creating objs
+->@Autowired can be used to inject the objects 
+
+
