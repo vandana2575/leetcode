@@ -29,5 +29,10 @@ here data jpa dependency is used to use hibernte nd data jpa rules here @entity 
 ->@RequestBody is used to change the json to object from frontyend to the backend
 ->@service inside service class make it avalible in ioc container which is responsible for creating objs
 ->@Autowired can be used to inject the objects 
+=============================================================================
+@PathVariable 
+use it when the value is part of the URL.without question mark pathvariable
+@RequestPraram 
+use it when the url is with question mark.with question mark requestParam.
 
 
