@@ -34,5 +34,17 @@ here data jpa dependency is used to use hibernte nd data jpa rules here @entity 
 use it when the value is part of the URL.without question mark pathvariable
 @RequestPraram 
 use it when the url is with question mark.with question mark requestParam.
+===========================================================================
+Dependencies
+1)Spring web -which adds embbed tomcat server and spring mvc
+2)H2 Database-H2 is a light weight in-memory database
+3)spring Data Jpa -since our applicaton needs database connection and retriving of data we use this spring data jpa which simplifies database operations.
+without writing queries we can use repositories and entities.
+4)Spring Boot Actuator
+5)Spring Boot Dev Tools-restart only the parts of code which are changed without restarting the whole code.
+6)Lombok-getters,setters,constructures
+7)Validation-for validation 
+
+
 
 
