@@ -1,0 +1,85 @@
+->Status code 
+...Information codes-100-199
+....client error responses-400-499
+.....server error responses-500-599
+......successfull responses-200-299
+......Redirection responses-300-399
+=========================================================================
+-->SFTP transfer
+ sftp transfer means secure file transfer it can be done by two ways 
+by using password and username and using private key and public key
+->we can generate the public and private keys bu using commands and then we should keep the public key inside the target server and the private key with us 
+whenever needed we can create the connection by using that priavte key and transfer files securely
+============================================================================
+----->IIS server 
+which is already integrated with windows server where actually the server certificates all are stored there and the account also configured there only
+------>service 
+services is in widows where it shows all the services which are running nd intlling in the windows server we can start and stop the server here
+========================================================================================
+---->Deploy in tomcat 
+we can deploy in tomcat like inside webpps we need to paste the war file,idf we  starsts the server then the application runs in that server 
+==============================================================================================
+springBoot application is embed of tomcat itself so jut run the tomcat application is enough.
+Controller->service->repository->dastabase
+here data jpa dependency is used to use hibernte nd data jpa rules here @entity connects the data object and table 
+->@GenerateKey which generates the primary key automatically and one more if we wnat this we should create the table like we should mention generate key will take of this the query is diff
+->@ResponseEntity<data,httpstatus> is used to return the reponse data and status code from the controller
+->@Repository makes the interface as repository and it extends the jpa or crud repositiries it will give inquery methods
+->@pathVariable is used to take the vale from url and assign to the method 
+->@RequestBody is used to change the json to object from frontyend to the backend
+->@service inside service class make it avalible in ioc container which is responsible for creating objs
+->@Autowired can be used to inject the objects 
+=============================================================================
+@PathVariable 
+use it when the value is part of the URL.without question mark pathvariable
+@RequestPraram 
+use it when the url is with question mark.with question mark requestParam.
+===========================================================================
+Dependencies
+1)Spring web -which adds embbed tomcat server and spring mvc
+2)H2 Database-H2 is a light weight in-memory database
+3)spring Data Jpa -since our applicaton needs database connection and retriving of data we use this spring data jpa which simplifies database operations.
+without writing queries we can use repositories and entities.
+4)Spring Boot Actuator
+5)Spring Boot Dev Tools-restart only the parts of code which are changed without restarting the whole code.
+6)Lombok-getters,setters,constructures
+7)Validation-for validation 
+Spring auto congigure all the properties if we want we can customize them by mentioning in properties files like yaml .properties
+spring uses JPa framework to interact with database and hiberate is responsible for implementation
+if we are using h2 databse after basebath add /h2-console
+->schema.sql under resources creates a schema for to create tables if we add intial data we can create data.sql
+->create entity classes which reprsents database tables,same column name as dataase table else use @ column anotation ,@ table annotation
+->If Lombok is not working then install lombok add in ecplise or any ide then it will adding dependencies is not enough
+->DTO contains the data which is transfering from client to server or from server to client.Dto are meant for client communication
+->For to send the error response or success response we need to create a responseDTO as well as ErrorResponseDto classes
+->If there is single constructor inside class not need use autowire for all we can use @AllArgsConstructor
+->No need to write mapper classes manually there are some libraries Modelmapper, MapStruct by writing the small amount of configuration and adding dependency we can use them
+
+====================================================================
+Inside application.yaml file server:
+                               port:${SERVER_PORT:8081} iys a env varibale if it is there then it will take that value if not it wil take the given assigned value 8080
+docs.spring.io/spring-boot/index.html is the official site for to git the yaml properties ->appendeix->common application properties
+use camel casing-MyDataSource, give : space value
+============================================================================
+Controller
+1)@RestController- annotat the controllelr class with this annotation then it specifies it has rest end points.This annotaion makes the spring scan this class and show them as rest end points.
+2)@RequestMapping in controller class is to add a base path if we want we can add version inside path parameter(@RequestMapping(path="/api", produces = {MediaType.APPLICATION_JSON_VALUE}))
+it is better to use produces also which mention the return type as json
+3)@postMapping is for to update and add the data to database
+4)GetMapping is for to fetch the data
+5)DeleteMapping is to delete the data
+
+Entity
+1)MappedSuperclass make the class as super class for all the child classes which exending that class
+2)@Data(combination of getter setter tostring all other)
+3)@column we can mention colum name in database to map wity the entity variable naame.If column name and filed name matching need.if we mention @column(updatabel=false) we can't update that column value
+4)@Entity ->This tells the spring data Jpa please treat this pojo class as entity representation or pojo representaion to my table with the table name if not match use @table to match 
+5)@Id annotation for primary key inside entity.This tells to spring data jpa that this filed is acts as a primary key in the table
+6)@GeneratedValue(strategy=GenerationType.IDENTITY) used to generate primary key automatically in table script mention autoincrement also
+Repository
+1)@Repository inside repository interface which extends Jpa Repository then the spring data jpa creates a bean implementaion of this repositiry,based on the configuration iam providing
+Service
+1)annotate with @Service make it service class use @allArgsConstructor
+2)
+
+
