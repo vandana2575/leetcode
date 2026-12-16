@@ -81,6 +81,9 @@ Entity
 6)@GeneratedValue(strategy=GenerationType.IDENTITY) used to generate primary key automatically in table script mention autoincrement also
 Repository
 1)@Repository inside repository interface which extends Jpa Repository then the spring data jpa creates a bean implementaion of this repositiry,based on the configuration iam providing
+2) @Transactional
+	 @Modifying
+modifying will tell to spring data jpa that this method is going to modify the data please execute the query of this method inside a transaction, if any error happens at runtime any partial change of data that is resulted to the query will be rolled back
 Service
 1)annotate with @Service make it service class use @allArgsConstructor
 2)
