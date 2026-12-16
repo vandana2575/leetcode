@@ -54,7 +54,7 @@ if we are using h2 databse after basebath add /h2-console
 ->For to send the error response or success response we need to create a responseDTO as well as ErrorResponseDto classes
 ->If there is single constructor inside class not need use autowire for all we can use @AllArgsConstructor
 ->No need to write mapper classes manually there are some libraries Modelmapper, MapStruct by writing the small amount of configuration and adding dependency we can use them
-
+->If we want to get the info of twotables or entities we can use two methods by writing one dto inside another dto or creating an aggregated separate dto for both entities it is recommended when lot no of fields are there
 ====================================================================
 Inside application.yaml file server:
                                port:${SERVER_PORT:8081} iys a env varibale if it is there then it will take that value if not it wil take the given assigned value 8080
@@ -68,6 +68,9 @@ it is better to use produces also which mention the return type as json
 3)@postMapping is for to update and add the data to database
 4)GetMapping is for to fetch the data
 5)DeleteMapping is to delete the data
+6)@RequestBody is used to send the type of data from client it should match the dto fields.It converst json to object and object to json.Jackson library do that
+7)@RequestParam to the method parameters to fetch the query vparameters from the url from the client
+8)return ResponseEntity.status(HttpStatus.OK).body(customerDto); helps to send data as well as status code to client
 
 Entity
 1)MappedSuperclass make the class as super class for all the child classes which exending that class
@@ -81,5 +84,10 @@ Repository
 Service
 1)annotate with @Service make it service class use @allArgsConstructor
 2)
+Exception
+1)@ResponseStatus(value=HttpStatus.BAD_REQUEST) for sending the https status to client
+2)@ControllerAdvice in global exception handler this tells whenever there is an exception handling in any controllers pls invoke a excpetion handling method inside the global exception handlers class.
+3)@ExceptionHandler(CustomerAlreadyExistsException.class) this tells the handle for the exception is there like when the exception is thown then it invove the method to handle the exception
+
 
 
