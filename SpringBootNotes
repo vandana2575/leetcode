@@ -88,6 +88,11 @@ Entity
 4)@Entity ->This tells the spring data Jpa please treat this pojo class as entity representation or pojo representaion to my table with the table name if not match use @table to match 
 5)@Id annotation for primary key inside entity.This tells to spring data jpa that this filed is acts as a primary key in the table
 6)@GeneratedValue(strategy=GenerationType.IDENTITY) used to generate primary key automatically in table script mention autoincrement also
+7)@CreatedDate,@CreatedBy,@LastUpdatedBy,@LastupdateAt provided by spring data jpa ,this tells how each audit filed should be maintainedand auto populate the fields by itself
+8)@EntityListeners(AuditingEntityListener.class) this is act like a listner when the entity.think it as an component which watches every insert and update operations this listener automatically populated the audit fielsd
+it looks for the annotations like created by created at but for the user details upadted by upadted at it looks the impolemntation of AuditorAware implentation class
+
+
 Repository
 1)@Repository inside repository interface which extends Jpa Repository then the spring data jpa creates a bean implementaion of this repositiry,based on the configuration iam providing
 2) @Transactional
@@ -106,6 +111,22 @@ Dto
 3)@Size(min=5,max=30,message="The lengthod customer should be between 5 and 30")
 4)@Email(message="email address should be valid")
 5) @Pattern(regexp="(^$|[0-9]{10})",message="Account number must be 10 digits")
+Audit
+1)@Component("auditAware") to the bean of this class
+2)@EnableJpaAuditing(auditorAwareRef = "auditAwareImpl") in main application.java class enable auto aditing
+
+
+API Documenting
+->Inside Application.java
+->Controller class
+
+Links
+github url:https://github.com/eazybytes/microservices
+swagger ui:http://localhost:8080/swagger-ui/index.html
+H2 console:http://localhost:8080/h2-console
+springDoc:https://springdoc.org/#getting-started
+openapi:https://openapis.org/
+openapi is a specification for documentating from that everyone can understand the api requests, responses everything.
 
 
 
