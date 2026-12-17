@@ -55,6 +55,7 @@ if we are using h2 databse after basebath add /h2-console
 ->If there is single constructor inside class not need use autowire for all we can use @AllArgsConstructor
 ->No need to write mapper classes manually there are some libraries Modelmapper, MapStruct by writing the small amount of configuration and adding dependency we can use them
 ->If we want to get the info of twotables or entities we can use two methods by writing one dto inside another dto or creating an aggregated separate dto for both entities it is recommended when lot no of fields are there
+->If we want to write an global Exception handler then use @Contrller Advice inside handler class for each each method write @ExceptionHandler(exception.class name)
 ====================================================================
 Inside application.yaml file server:
                                port:${SERVER_PORT:8081} iys a env varibale if it is there then it will take that value if not it wil take the given assigned value 8080
@@ -71,6 +72,14 @@ it is better to use produces also which mention the return type as json
 6)@RequestBody is used to send the type of data from client it should match the dto fields.It converst json to object and object to json.Jackson library do that
 7)@RequestParam to the method parameters to fetch the query vparameters from the url from the client
 8)return ResponseEntity.status(HttpStatus.OK).body(customerDto); helps to send data as well as status code to client
+9)@Validated- this tells the  spring that perform the validation on all the rest apis in this controller
+10)@Valid just before the @RequestBody annotation inside method parameters.to communicate to spring framework that to perform all the validations that we mention inside that dto
+11)@RequestParam 
+			@Pattern(regexp="(^$|[0-9]{10})",message="mobile number must be 10 digits")
+			String mobileNumber){
+for to validate the request params inside controller
+
+
 
 Entity
 1)MappedSuperclass make the class as super class for all the child classes which exending that class
@@ -91,6 +100,12 @@ Exception
 1)@ResponseStatus(value=HttpStatus.BAD_REQUEST) for sending the https status to client
 2)@ControllerAdvice in global exception handler this tells whenever there is an exception handling in any controllers pls invoke a excpetion handling method inside the global exception handlers class.
 3)@ExceptionHandler(CustomerAlreadyExistsException.class) this tells the handle for the exception is there like when the exception is thown then it invove the method to handle the exception
+Dto
+1)@Data-Lombok getters setters constructors
+2)@NotEmpty(message="Name cannot be null or empty")- make that field as not empty invoke message parameter for sending message
+3)@Size(min=5,max=30,message="The lengthod customer should be between 5 and 30")
+4)@Email(message="email address should be valid")
+5) @Pattern(regexp="(^$|[0-9]{10})",message="Account number must be 10 digits")
 
 
 
